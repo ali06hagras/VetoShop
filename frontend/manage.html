@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Store | Veto</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/manage.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="navbar navbar-solid">
+      <a class="logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt=""><span>Veto</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animals.html">Animals</a></li>
+          <li><a href="products.html">Supplies</a></li>
+          <li><a href="animals.html#adopt">Adopt</a></li>
+          <li><a href="manage.html" class="active">Manage</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="index.html#branches">Location</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-right">
+        <button class="theme-button" id="theme-button" type="button" aria-label="Switch light and dark theme">☾</button>
+        <button class="cart-button" id="cart-button" type="button" aria-label="Open cart"><span class="cart-icon">&#128722;</span><span class="cart-count" id="cart-count">0</span></button>
+        <a class="btn btn-white" href="booking.html">Book a Vet</a>
+      </div>
+    </header>
+
+    <main class="manage-main">
+      <section class="manage-header">
+        <p class="section-label">Dashboard</p>
+        <h1>Manage Pets, Supplies &amp; Bookings</h1>
+        <p>Add new animals or supplies, edit prices and descriptions, delete old listings, and review visitor appointments, adoption requests and orders saved in MongoDB.</p>
+      </section>
+
+      <div class="manage-tabs">
+        <button class="manage-tab active" type="button" data-tab="pets">Pets</button>
+        <button class="manage-tab" type="button" data-tab="products">Supplies</button>
+        <button class="manage-tab" type="button" data-tab="submissions">Visitor Submissions</button>
+      </div>
+
+      <section class="manage-panel" id="manage-pets">
+        <div class="manage-layout">
+          <div class="manage-form-card">
+            <h2 id="pet-form-title">Add New Pet</h2>
+            <form id="pet-form" novalidate>
+              <div class="form-field">
+                <label for="pet-name">Pet name</label>
+                <input type="text" id="pet-name" placeholder="e.g. Beagle Puppy" required>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="pet-category">Category</label>
+                  <select id="pet-category">
+                    <option value="dogs">Dogs</option>
+                    <option value="cats">Cats</option>
+                    <option value="birds">Birds</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="pet-listing">Listing type</label>
+                  <select id="pet-listing">
+                    <option value="sale">For Sale</option>
+                    <option value="adopt">Adopt</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="pet-age">Age</label>
+                  <input type="text" id="pet-age" placeholder="e.g. 3 months" required>
+                </div>
+                <div class="form-field">
+                  <label for="pet-price">Price / Fee (EGP)</label>
+                  <input type="number" id="pet-price" min="0" placeholder="e.g. 9500" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="pet-gender">Gender</label>
+                  <input type="text" id="pet-gender" placeholder="Male / Female">
+                </div>
+                <div class="form-field">
+                  <label for="pet-health">Health status</label>
+                  <input type="text" id="pet-health" placeholder="Vaccinated">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="pet-image">Photo path</label>
+                <input type="text" id="pet-image" value="images/animals/golden-retriever.jpg" placeholder="images/animals/golden-retriever.jpg">
+              </div>
+              <div class="form-field">
+                <label for="pet-description">Description</label>
+                <textarea id="pet-description" placeholder="Short description of temperament and care..." required></textarea>
+              </div>
+              <div class="form-buttons">
+                <button class="btn btn-black" id="pet-submit-btn" type="submit">Add Pet</button>
+                <button class="btn btn-secondary" id="pet-cancel-btn" type="button" hidden>Cancel</button>
+              </div>
+              <div class="status-banner" id="pet-status"></div>
+            </form>
+          </div>
+
+          <div class="manage-list-area">
+            <div class="list-toolbar">
+              <select id="pet-filter-category">
+                <option value="all">All categories</option>
+                <option value="dogs">Dogs</option>
+                <option value="cats">Cats</option>
+                <option value="birds">Birds</option>
+              </select>
+              <input type="text" id="pet-search" placeholder="Search by pet name...">
+            </div>
+            <div class="item-rows" id="pet-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manage-panel" id="manage-products" hidden>
+        <div class="manage-layout">
+          <div class="manage-form-card">
+            <h2 id="product-form-title">Add New Supply</h2>
+            <form id="product-form" novalidate>
+              <div class="form-field">
+                <label for="prod-name">Product name</label>
+                <input type="text" id="prod-name" placeholder="e.g. Dog Treats 500 g" required>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="prod-category">Category</label>
+                  <select id="prod-category">
+                    <option value="food">Food</option>
+                    <option value="litter">Litter &amp; Hygiene</option>
+                    <option value="toys">Toys &amp; Beds</option>
+                    <option value="accessories">Accessories</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="prod-pet">Pet type</label>
+                  <input type="text" id="prod-pet" value="dogs" placeholder="dogs / cats / birds" required>
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="prod-price">Price (EGP)</label>
+                  <input type="number" id="prod-price" min="0" placeholder="e.g. 250" required>
+                </div>
+                <div class="form-field">
+                  <label for="prod-image">Photo path</label>
+                  <input type="text" id="prod-image" value="images/products/dog-food.jpg" placeholder="images/products/dog-food.jpg">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="prod-description">Description</label>
+                <textarea id="prod-description" placeholder="Short product details..." required></textarea>
+              </div>
+              <div class="form-buttons">
+                <button class="btn btn-black" id="product-submit-btn" type="submit">Add Supply</button>
+                <button class="btn btn-secondary" id="product-cancel-btn" type="button" hidden>Cancel</button>
+              </div>
+              <div class="status-banner" id="product-status"></div>
+            </form>
+          </div>
+
+          <div class="manage-list-area">
+            <div class="list-toolbar">
+              <select id="product-filter-category">
+                <option value="all">All categories</option>
+                <option value="food">Food</option>
+                <option value="litter">Litter &amp; Hygiene</option>
+                <option value="toys">Toys &amp; Beds</option>
+                <option value="accessories">Accessories</option>
+              </select>
+              <input type="text" id="product-search" placeholder="Search by supply name...">
+            </div>
+            <div class="item-rows" id="product-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manage-panel" id="manage-submissions" hidden>
+        <div class="submissions-block">
+          <h2>Vet Appointments</h2>
+          <div class="sub-table-wrap">
+            <table class="sub-table">
+              <thead>
+                <tr>
+                  <th>Owner</th>
+                  <th>Pet</th>
+                  <th>Visit</th>
+                  <th>Vet</th>
+                  <th>Branch</th>
+                  <th>Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="appointments-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="submissions-block">
+          <h2>Adoption Requests</h2>
+          <div class="sub-table-wrap">
+            <table class="sub-table">
+              <thead>
+                <tr>
+                  <th>Animal</th>
+                  <th>Applicant</th>
+                  <th>Phone</th>
+                  <th>Home Details</th>
+                </tr>
+              </thead>
+              <tbody id="adoptions-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="submissions-block">
+          <h2>Shop Orders</h2>
+          <div class="sub-table-wrap">
+            <table class="sub-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Address</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <a class="footer-logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt=""><span>Veto</span></a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animals.html">Animals</a></li>
+          <li><a href="products.html">Supplies</a></li>
+        </ul>
+        <ul class="footer-links second">
+          <li><a href="animals.html#adopt">Adopt</a></li>
+          <li><a href="booking.html">Book a Vet</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p>
+            <span>&#9742;</span>
+            01012345678
+          </p>
+          <p>
+            <span>&#128205;</span>
+            Smouha, Alexandria
+          </p>
+        </div>
+        <ul class="footer-emails">
+          <li>info@veto.com</li>
+          <li>booking@veto.com</li>
+          <li>support@veto.com</li>
+        </ul>
+      </div>
+      <div class="footer-bar">
+        <p>© 2026 Veto. All Rights Reserved.</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/manage.js"></script>
+</body>
+</html>

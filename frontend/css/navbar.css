@@ -1,0 +1,156 @@
+.hero {
+  position: relative;
+  height: 782px;
+  background-image: url(../images/hero.jpg);
+  background-color: #4A4F5A;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  padding: 0 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+}
+
+.navbar-solid {
+  position: relative;
+  background: #23262F;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  margin-left: 56px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  color: #FFFFFF;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.nav-links a.active {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #F2B035;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.navbar .btn {
+  padding: 10px 22px;
+  font-size: 13px;
+}
+
+.theme-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+.hero-text {
+  position: absolute;
+  top: 300px;
+  left: 0;
+  width: 100%;
+  padding: 0 80px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.hero-text h1 {
+  margin-bottom: 20px;
+  font-size: 42px;
+  line-height: 54px;
+}
+
+.hero-text p {
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.hero-chevron {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  margin-left: -12px;
+  font-size: 24px;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    height: 520px;
+  }
+
+  .navbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .hero-text {
+    top: 240px;
+    padding: 0 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Vet | Veto</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="navbar navbar-solid">
+      <a class="logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt=""><span>Veto</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animals.html">Animals</a></li>
+          <li><a href="products.html">Supplies</a></li>
+          <li><a href="animals.html#adopt">Adopt</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="index.html#branches">Location</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-right">
+        <button class="theme-button" id="theme-button" type="button" aria-label="Switch light and dark theme">☾</button>
+        <button class="cart-button" id="cart-button" type="button" aria-label="Open cart"><span class="cart-icon">&#128722;</span><span class="cart-count" id="cart-count">0</span></button>
+        <a class="btn btn-white" href="booking.html">Book a Vet</a>
+      </div>
+    </header>
+
+    <main class="booking">
+      <section class="booking-form-area">
+        <p class="section-label">Book a Vet</p>
+        <h1>Book A Vet Appointment</h1>
+        <p class="form-intro">Choose the visit, your vet and a time. We will call you to confirm the booking. Want to know who is who? <a class="text-link" href="vets.html">Meet our vets</a>.</p>
+
+        <form id="booking-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="owner-name">Your name</label>
+              <input type="text" id="owner-name" placeholder="Full name">
+              <p class="error-message" id="owner-name-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone number</label>
+              <input type="text" id="phone" placeholder="01xxxxxxxxx">
+              <p class="error-message" id="phone-error"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="text" id="email" placeholder="name@example.com">
+              <p class="error-message" id="email-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="pet-name">Pet name</label>
+              <input type="text" id="pet-name" placeholder="Luna">
+              <p class="error-message" id="pet-name-error"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pet-type">Pet type</label>
+              <select id="pet-type">
+                <option value="">Choose pet type</option>
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Bird">Bird</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="error-message" id="pet-type-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="service">Visit type</label>
+              <select id="service">
+                <option value="">Choose a visit type</option>
+                <option value="Checkup">Checkup</option>
+                <option value="Vaccination">Vaccination</option>
+                <option value="Sick or injured pet">Sick or injured pet</option>
+                <option value="Follow-up visit">Follow-up visit</option>
+                <option value="Health check for a new pet">Health check for a new pet</option>
+              </select>
+              <p class="error-message" id="service-error"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="vet">Vet</label>
+              <select id="vet">
+                <option value="Any available vet">Any available vet</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="branch">Branch</label>
+              <select id="branch">
+                <option value="">Choose a branch</option>
+                <option value="Smouha">Smouha</option>
+                <option value="Sidi Gaber">Sidi Gaber</option>
+                <option value="Miami">Miami</option>
+              </select>
+              <p class="error-message" id="branch-error"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="date">Date</label>
+              <input type="date" id="date">
+              <p class="error-message" id="date-error"></p>
+            </div>
+            <div class="form-field"></div>
+          </div>
+
+          <div class="form-field">
+            <p class="field-title">Time</p>
+            <div class="slots">
+              <button class="slot-button" type="button">10:00</button>
+              <button class="slot-button" type="button">11:00</button>
+              <button class="slot-button" type="button">12:00</button>
+              <button class="slot-button" type="button">16:00</button>
+              <button class="slot-button" type="button">17:00</button>
+              <button class="slot-button" type="button">18:00</button>
+            </div>
+            <p class="error-message" id="time-error"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="notes">Notes for the vet (optional)</label>
+            <textarea id="notes" placeholder="Anything we should know about your pet?"></textarea>
+          </div>
+
+          <button class="btn btn-black submit-button" type="submit">Confirm Appointment</button>
+        </form>
+
+        <div class="confirmation" id="confirmation"></div>
+      </section>
+
+      <aside class="summary-box">
+        <h2>Your appointment</h2>
+        <div class="summary-line"><span>Owner</span><strong id="summary-owner">-</strong></div>
+        <div class="summary-line"><span>Pet</span><strong id="summary-pet">-</strong></div>
+        <div class="summary-line"><span>Visit</span><strong id="summary-service">-</strong></div>
+        <div class="summary-line"><span>Vet</span><strong id="summary-vet">Any available vet</strong></div>
+        <div class="summary-line"><span>Branch</span><strong id="summary-branch">-</strong></div>
+        <div class="summary-line"><span>Date</span><strong id="summary-date">-</strong></div>
+        <div class="summary-line"><span>Time</span><strong id="summary-time">-</strong></div>
+        <div class="summary-total"><span>Consultation fee</span><strong id="summary-price">-</strong></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <a class="footer-logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt=""><span>Veto</span></a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animals.html">Animals</a></li>
+          <li><a href="products.html">Supplies</a></li>
+        </ul>
+        <ul class="footer-links second">
+          <li><a href="animals.html#adopt">Adopt</a></li>
+          <li><a href="booking.html">Book a Vet</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p>
+            <span>&#9742;</span>
+            01012345678
+          </p>
+          <p>
+            <span>&#128205;</span>
+            Smouha, Alexandria
+          </p>
+        </div>
+        <ul class="footer-emails">
+          <li>info@veto.com</li>
+          <li>booking@veto.com</li>
+          <li>support@veto.com</li>
+        </ul>
+      </div>
+      <div class="footer-bar">
+        <p>© 2026 Veto. All Rights Reserved.</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+.testimonials {
+  padding: 110px 80px 0 80px;
+}
+
+.testimonials-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+
+.arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.arrow-button {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+body.dark .arrow-button {
+  background: #FFFFFF;
+  color: #111111;
+}
+
+.review-cards {
+  display: flex;
+  gap: 28px;
+}
+
+.review-card {
+  position: relative;
+  width: 546px;
+  height: 245px;
+  padding: 30px 32px;
+  background: #E9E9E9;
+}
+
+body.dark .review-card {
+  background: #3A3D46;
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #8A8D94;
+}
+
+.reviewer-name {
+  margin-bottom: 2px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 18px;
+}
+
+.reviewer-meta {
+  font-size: 13px;
+  color: #5F6166;
+}
+
+body.dark .reviewer-meta {
+  color: #B8BAC0;
+}
+
+.stars {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #F2B035;
+}
+
+.stars span {
+  margin-left: 8px;
+  color: #5F6166;
+}
+
+body.dark .stars span {
+  color: #B8BAC0;
+}
+
+.google-g {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #111111;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.review-text {
+  font-size: 14px;
+  line-height: 22px;
+  color: #5F6166;
+}
+
+body.dark .review-text {
+  color: #B8BAC0;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 44px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #BDBDBD;
+}
+
+body.dark .dot {
+  background: #5A5D66;
+}
+
+.dot.active {
+  width: 28px;
+  background: #1C1C1C;
+}
+
+body.dark .dot.active {
+  background: #FFFFFF;
+}
+
+.branches {
+  padding: 100px 0 120px 0;
+}
+
+.branches-intro {
+  padding: 0 80px;
+}
+
+.branches-intro p {
+  width: 580px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #5F6166;
+}
+
+body.dark .branches-intro p {
+  color: #B8BAC0;
+}
+
+.branch-slider {
+  position: relative;
+  height: 475px;
+  margin-top: 120px;
+}
+
+.branch-line {
+  position: absolute;
+  top: 375px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #D4D4D4;
+}
+
+body.dark .branch-line {
+  background: #4A4D57;
+}
+
+.branch-dash {
+  position: absolute;
+  top: 373px;
+  left: 295px;
+  width: 37px;
+  height: 3px;
+  background: #1C1C1C;
+}
+
+body.dark .branch-dash {
+  background: #FFFFFF;
+}
+
+.branch-main {
+  position: absolute;
+  top: 0;
+  left: 394px;
+  width: 664px;
+  height: 465px;
+  object-fit: cover;
+  background-color: #6C707A;
+}
+
+.branch-side {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.branch-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #6C707A;
+}
+
+.branch-left {
+  top: 155px;
+  left: 0;
+  width: 104px;
+  height: 310px;
+}
+
+.branch-right {
+  top: 14px;
+  left: 1176px;
+  width: 104px;
+  height: 460px;
+}
+
+.branch-name {
+  position: absolute;
+  top: 110px;
+  left: 290px;
+  font-size: 50px;
+  color: #B5B5B5;
+}
+
+body.dark .branch-name {
+  color: #E6E6E6;
+}
+
+.find-location {
+  position: absolute;
+  top: 425px;
+  left: 120px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (max-width: 800px) {
+  .testimonials {
+    padding: 70px 20px 0 20px;
+  }
+
+  .review-cards {
+    flex-direction: column;
+  }
+
+  .review-card {
+    width: 100%;
+    height: auto;
+    padding: 24px;
+  }
+
+  .branches {
+    padding: 70px 0 70px 0;
+  }
+
+  .branches-intro {
+    padding: 0 20px;
+  }
+
+  .branches-intro p {
+    width: 100%;
+  }
+
+  .branch-slider {
+    height: auto;
+    margin-top: 40px;
+    padding: 0 20px;
+  }
+
+  .branch-line,
+  .branch-dash,
+  .branch-side {
+    display: none;
+  }
+
+  .branch-main,
+  .branch-name,
+  .find-location {
+    position: static;
+  }
+
+  .branch-main {
+    width: 100%;
+    height: 300px;
+  }
+
+  .branch-name {
+    margin: 16px 0;
+    font-size: 40px;
+  }
+}

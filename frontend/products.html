@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplies | Veto Pet Shop</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="navbar navbar-solid">
+      <a class="logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt=""><span>Veto</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animals.html">Animals</a></li>
+          <li><a href="products.html" class="active">Supplies</a></li>
+          <li><a href="animals.html#adopt">Adopt</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="index.html#branches">Location</a></li>
+        </ul>
+      </nav>
+      <div class="navbar-right">
+        <button class="theme-button" id="theme-button" type="button" aria-label="Switch light and dark theme">☾</button>
+        <button class="cart-button" id="cart-button" type="button" aria-label="Open cart"><span class="cart-icon">&#128722;</span><span class="cart-count" id="cart-count">0</span></button>
+        <a class="btn btn-white" href="booking.html">Book a Vet</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-title">
+        <p class="section-label">Supplies</p>
+        <h1>Food And Things They Need</h1>
+        <p class="page-intro">Food for dogs, cats and birds, litter boxes, beds, toys and the rest of what a new pet needs. Add what you want to the cart and we will call you to confirm the order.</p>
+      </section>
+
+      <section class="filters">
+        <div class="filter-bar" data-group="category">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="food">Food</button>
+          <button class="filter-button" type="button" data-filter="litter">Litter &amp; Hygiene</button>
+          <button class="filter-button" type="button" data-filter="toys">Toys &amp; Beds</button>
+          <button class="filter-button" type="button" data-filter="accessories">Accessories</button>
+        </div>
+        <div class="filter-bar" data-group="pet">
+          <button class="filter-button active" type="button" data-filter="all">All pets</button>
+          <button class="filter-button" type="button" data-filter="dogs">Dogs</button>
+          <button class="filter-button" type="button" data-filter="cats">Cats</button>
+          <button class="filter-button" type="button" data-filter="birds">Birds</button>
+        </div>
+      </section>
+
+      <section class="shop-panel" id="panel-products">
+        <div class="shop-grid" id="products-grid"></div>
+        <p class="empty-message">Nothing here yet. Try another filter.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <a class="footer-logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt=""><span>Veto</span></a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animals.html">Animals</a></li>
+          <li><a href="products.html">Supplies</a></li>
+        </ul>
+        <ul class="footer-links second">
+          <li><a href="animals.html#adopt">Adopt</a></li>
+          <li><a href="booking.html">Book a Vet</a></li>
+          <li><a href="manage.html">Manage</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p>
+            <span>&#9742;</span>
+            01012345678
+          </p>
+          <p>
+            <span>&#128205;</span>
+            Smouha, Alexandria
+          </p>
+        </div>
+        <ul class="footer-emails">
+          <li>info@veto.com</li>
+          <li>booking@veto.com</li>
+          <li>support@veto.com</li>
+        </ul>
+      </div>
+      <div class="footer-bar">
+        <p>© 2026 Veto. All Rights Reserved.</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+.services-home {
+  padding: 110px 80px 30px 80px;
+}
+
+.services-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.services-intro {
+  width: 280px;
+  height: 150px;
+  margin-bottom: 80px;
+  padding-right: 30px;
+}
+
+.service-item {
+  width: 280px;
+  height: 150px;
+  margin-bottom: 80px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.service-icon {
+  display: block;
+  margin: 0 auto 14px auto;
+  font-size: 28px;
+  line-height: 1;
+  color: #F2B035;
+}
+
+a.service-item {
+  display: block;
+  transition: opacity 0.2s;
+}
+
+a.service-item:hover {
+  opacity: 0.75;
+}
+
+.service-item h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.service-item p {
+  font-size: 13px;
+  line-height: 21px;
+  color: #5F6166;
+}
+
+body.dark .service-item p {
+  color: #B8BAC0;
+}
+
+@media (max-width: 800px) {
+  .services-home {
+    padding: 60px 20px 0 20px;
+  }
+
+  .services-intro,
+  .service-item {
+    width: 100%;
+    height: auto;
+    margin-bottom: 40px;
+    padding: 0;
+  }
+}
