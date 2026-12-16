@@ -31,7 +31,7 @@ Veto is a full-stack web application for a pet shop and veterinary clinic in Ale
 ## Project Structure
 
 ```text
-Veto_Phase2/
+VetoShop/
 ├── backend/
 │   ├── models/
 │   │   ├── Pet.js
